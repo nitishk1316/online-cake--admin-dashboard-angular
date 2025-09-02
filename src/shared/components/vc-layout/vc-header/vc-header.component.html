@@ -1,0 +1,34 @@
+
+<mat-toolbar>
+	<mat-toolbar-row>
+		<div class="container d-flex">
+			<button *ngIf="profileService.authenticated" mat-icon-button (click)="toggle()">
+				<mat-icon>menu</mat-icon>
+			</button>
+			<img src="assets/logo.png" class="logo" />
+
+			<span class="ml-auto"></span>
+
+			<mat-select [(value)]="selectedLanguage" (selectionChange)="changeLanguage($event)" name="language">
+				<mat-option *ngFor="let l of languageList" [value]="l.code">
+					{{ l.title }}
+				</mat-option>
+			</mat-select>
+
+			<span class="ml-auto"></span>
+			<div *ngIf="profileService.authenticated" >
+				<button mat-button routerLink="/notifications">
+					<mat-icon matBadge="{{ eventService.unread }}" matBadgeColor="warn">notifications</mat-icon>
+				</button>
+				<button mat-button [matMenuTriggerFor]="menu" class="pt-2">
+					<span *ngIf="profileService.user">{{ profileService.user.firstName }}</span>
+					<mat-icon>more_vert</mat-icon></button>
+
+					<mat-menu #menu="matMenu">
+						<button mat-menu-item routerLink="/profile" translate>LABEL_MY_PROFILE</button>
+						<button mat-menu-item (click)="logout()" translate>LABEL_LOGOUT</button>
+					</mat-menu>
+			</div>
+		</div>
+	</mat-toolbar-row>
+</mat-toolbar>

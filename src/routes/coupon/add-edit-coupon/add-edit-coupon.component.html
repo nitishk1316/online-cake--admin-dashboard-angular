@@ -1,0 +1,144 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title class="d-flex">
+				<div class="">
+					<span *ngIf="edit" translate>LABEL_EDIT</span>
+					<span *ngIf="!edit" translate>LABEL_ADD</span>
+					{{ "LABEL_COUPON" | translate }}
+				</div>
+				<button class="ml-auto" mat-raised-button color="accent" routerLink="/coupons">
+					<span translate>LABEL_BACK</span>
+				</button>
+			</mat-card-title>
+	</mat-card-header>
+
+	<mat-card-content class="mt-3">
+		<form [formGroup]="couponForm">
+			<vc-loader *ngIf="loading"></vc-loader>
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_CODE</span>
+				</mat-label>
+				<input
+					matInput
+          formControlName="code"
+					name="code"
+					placeholder="{{ 'PLACEHOLDER_TITLE' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>PLACEHOLDER_TYPE</span>
+				</mat-label>
+				<mat-select name="type" formControlName="type" required>
+					<mat-option [value]="c._id" *ngFor="let c of typeList">{{ c.title }}</mat-option>
+				</mat-select>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>PLACEHOLDER_COUPON_TYPE</span>
+				</mat-label>
+				<mat-select name="couponType" formControlName="couponType" required>
+					<mat-option [value]="c.value" *ngFor="let c of couponTypes">{{ c.title }}</mat-option>
+				</mat-select>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_DISCOUNT</span>
+				</mat-label>
+				<input
+					matInput
+					type="number"
+					min="0"
+          formControlName="discount"
+					name="discount"
+					placeholder="{{ 'LABEL_DISCOUNT' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_MIN_AMOUNT</span>
+				</mat-label>
+				<input
+					matInput
+					type="number"
+					min="0"
+          formControlName="minAmount"
+					name="minAmount"
+					placeholder="{{ 'LABEL_MIN_AMOUNT' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width" *ngIf="couponForm.value.couponType == 'PERCENTAGE'">
+				<mat-label>
+					<span translate>LABEL_MAX_AMOUNT</span>
+				</mat-label>
+				<input
+					matInput
+					type="number"
+					min="0"
+          formControlName="maxDiscount"
+					name="maxDiscount"
+					placeholder="{{ 'LABEL_MAX_AMOUNT' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_START_DATE</span>
+				</mat-label>
+				<input
+					matInput
+					[matDatepicker]="startDatepicker"
+          formControlName="startDate"
+					name="startDate"
+					placeholder="{{ 'LABEL_START_DATE' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+				<mat-datepicker-toggle matSuffix [for]="startDatepicker"></mat-datepicker-toggle>
+				<mat-datepicker #startDatepicker></mat-datepicker>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_END_DATE</span>
+				</mat-label>
+				<input
+					matInput
+					[matDatepicker]="endDatepicker"
+          formControlName="endDate"
+					name="endDate"
+					placeholder="{{ 'LABEL_END_DATE' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+				<mat-datepicker-toggle matSuffix [for]="endDatepicker"></mat-datepicker-toggle>
+				<mat-datepicker #endDatepicker></mat-datepicker>
+			</mat-form-field>
+		</form>
+	</mat-card-content>
+
+	<mat-card-actions>
+		<button
+			mat-raised-button
+			color="primary"
+			[disabled]="loading || !couponForm.valid"
+			(click)="save()"
+	>
+		<span translate>LABEL_SAVE</span>
+	</button>
+  </mat-card-actions>
+</mat-card>

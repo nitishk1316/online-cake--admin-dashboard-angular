@@ -1,0 +1,139 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title translate>LABEL_ORDERS</mat-card-title>
+		<mat-card-subtitle>
+			<div class="row">
+				<div class="col-sm-4">
+					<mat-form-field class="full-width">
+						<input matInput type="text" (keyup)="onFilter()" placeholder="{{ 'PLACEHOLDER_SEARCH' | translate }}" [(ngModel)]="filterObj.id">
+						<button mat-button *ngIf="filterObj.id" matSuffix mat-icon-button aria-label="Clear" (click)="filterObj.id=''; onFilter()">
+							<mat-icon>close</mat-icon>
+						</button>
+					</mat-form-field>
+				</div>
+				<div class="col-sm-4">
+					<mat-form-field>
+						<mat-label>
+							<span translate>PLACEHOLDER_ORDER_STATUS</span>
+						</mat-label>
+						<mat-select [(value)]="filterObj.status" (selectionChange)="onFilter()">
+							<mat-option [value]="c.value" *ngFor="let c of statusList">{{ c.title }}</mat-option>
+						</mat-select>
+					</mat-form-field>
+				</div>
+				<div class="col-sm-4">
+					<mat-form-field>
+						<mat-label>
+							<span translate>PLACEHOLDER_PAY_METHODS</span>
+						</mat-label>
+						<mat-select [(value)]="filterObj.method" (selectionChange)="onFilter()">
+							<mat-option [value]="c.value" *ngFor="let c of payMethodList">{{ c.title }}</mat-option>
+						</mat-select>
+					</mat-form-field>
+				</div>
+			</div>
+		</mat-card-subtitle>
+	</mat-card-header>
+
+	<mat-card-content>
+		<div class="table-container">
+			<vc-loader *ngIf="dataSource.loading$ | async"></vc-loader>
+			<mat-table
+				class="full-width"
+				[dataSource]="dataSource"
+				matSort
+				matSortActive="_id"
+				matSortDirection="desc"
+				class="mat-elevation-z4"
+			>
+				<ng-container matColumnDef="_id">
+					<mat-header-cell *matHeaderCellDef>
+						<span translate>LABEL_ID</span>
+					</mat-header-cell>
+					<mat-cell *matCellDef="let element">{{ element._id }}</mat-cell>
+				</ng-container>
+
+				<ng-container matColumnDef="status">
+					<mat-header-cell *matHeaderCellDef>
+						<span translate>LABEL_STATUS</span>
+					</mat-header-cell>
+					<mat-cell *matCellDef="let element">
+						<button mat-flat-button *ngIf="element.status == 'PENDING'">
+							<span translate>LABEL_{{ element.status }}</span>
+						</button>
+						<button mat-flat-button color="accent" *ngIf="element.status == 'CONFIRMED'">
+							<span translate>LABEL_{{ element.status }}</span>
+						</button>
+						<button mat-flat-button color="warn" *ngIf="element.status == 'ON_THE_WAY'">
+							<span translate>LABEL_{{ element.status }}</span>
+						</button>
+						<button mat-flat-button color="primary" *ngIf="element.status == 'DELIVERED'">
+							<span translate>LABEL_{{ element.status }}</span>
+						</button>
+						<button mat-flat-button disabled *ngIf="element.status == 'CANCELLED'">
+							<span translate>LABEL_{{ element.status }}</span>
+						</button>
+					</mat-cell>
+				</ng-container>
+
+				<ng-container matColumnDef="grandTotal">
+					<mat-header-cell *matHeaderCellDef>
+						<span translate>LABEL_TOTAL</span>
+					</mat-header-cell>
+					<mat-cell *matCellDef="let element">
+						{{ element.grandTotal | currency:element.currency.code }}
+					</mat-cell>
+				</ng-container>
+
+				<ng-container matColumnDef="method">
+					<mat-header-cell *matHeaderCellDef>
+						<span translate>LABEL_PAY_METHOD</span>
+					</mat-header-cell>
+					<mat-cell *matCellDef="let element">
+						<button mat-flat-button [color]="element.method == 'COD' ? 'primary' : 'accent'">
+							<span translate>LABEL_{{ element.method }}</span>
+						</button>
+					</mat-cell>
+				</ng-container>
+
+				<ng-container matColumnDef="isAssigned">
+					<mat-header-cell *matHeaderCellDef>
+						<span translate>LABEL_ASSIGNED</span>
+					</mat-header-cell>
+					<mat-cell *matCellDef="let element">
+						<button mat-flat-button [color]="element.isAssigned ? 'primary' : 'warn'">
+							<span translate>LABEL_{{ element.isAssigned ? 'YES' : 'NO' }}</span>
+						</button>
+					</mat-cell>
+				</ng-container>
+
+				<ng-container matColumnDef="slot">
+					<mat-header-cell *matHeaderCellDef>
+						<span translate>LABEL_DELIVERY_TIME</span>
+					</mat-header-cell>
+					<mat-cell *matCellDef="let element">
+						{{ element.deliveryDate }}<br />{{ element.deliveryTime }}
+					</mat-cell>
+				</ng-container>
+
+				<ng-container matColumnDef="actions">
+					<mat-header-cell *matHeaderCellDef>
+						<span translate>LABEL_ACTIONS</span>
+					</mat-header-cell>
+					<mat-cell *matCellDef="let element">
+						<button mat-mini-fab color="primary" class="mr-2" [routerLink]="['/orders','view', element._id]">
+							<mat-icon>preview</mat-icon>
+						</button>
+						<button mat-mini-fab color="warn" (click)="onDelete(element)">
+							<mat-icon>delete</mat-icon>
+						</button>
+					</mat-cell>
+				</ng-container>
+
+				<mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+				<mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+			</mat-table>
+			<mat-paginator [length]="dataSource.total$ | async" [pageSize]="20"></mat-paginator>
+		</div>
+  </mat-card-content>
+</mat-card>

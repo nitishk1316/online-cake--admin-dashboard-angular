@@ -1,0 +1,19 @@
+p {
+	margin-top: 5px;
+}
+
+.row-group {
+	margin-bottom: 16px;
+	mat-label {
+		font-weight: bold;
+	}
+}
+
+mat-footer-cell {
+	justify-content: center;
+	font-weight: bold;
+}
+
+.word-break {
+	word-break: break-all;
+}

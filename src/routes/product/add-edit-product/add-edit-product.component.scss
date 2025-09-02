@@ -1,0 +1,46 @@
+.preview-images-zone {
+	width: 100%;
+	border: 1px solid #ddd;
+	display: flex;
+	padding: 5px 5px 0px 5px;
+	position: relative;
+	overflow: auto;
+	margin-top: 1.7rem;
+
+	.preview-image {
+		position: relative;
+		margin-right: 5px;
+		float: left;
+		margin-bottom: 5px;
+
+		img {
+			width: 150px;
+			height: 150px;
+		}
+
+		.image-cancel {
+			font-size: 18px;
+			position: absolute;
+			top: 0;
+			right: 0;
+			font-weight: bold;
+			margin-right: 10px;
+			cursor: pointer;
+			display: none;
+			z-index: 100;
+		}
+
+		&:hover {
+			.image-cancel {
+				display: block;
+			}
+			.image-zone {
+				opacity: 0.5;
+			}
+		}
+	}
+}
+
+:host ::ng-deep .ck-editor__editable_inline {
+	min-height: 100px !important;
+}

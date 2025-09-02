@@ -1,0 +1,117 @@
+export const MENU_ITEMS = [
+	{
+		title: 'LABEL_DASHBOARD',
+		data: 'LABEL_DASHBOARD',
+		icon: 'dashboard',
+		link: '',
+		home: true,
+	},
+	{
+		title:  'LABEL_TYPES',
+		data:  'LABEL_TYPES',
+		icon: 'category',
+		link: '/types',
+	},
+	{
+		title: 'LABEL_PRODUCTS',
+		data: 'LABEL_PRODUCTS',
+		icon: 'dns',
+		link: '/products',
+	},
+	{
+		title:  'LABEL_FLAVOURS',
+		data:  'LABEL_FLAVOURS',
+		icon: 'dns',
+		link: '/flavours',
+	},
+	{
+		title:  'LABEL_OCCASION',
+		data:  'LABEL_OCCASION',
+		icon: 'business',
+		link: '/occasions',
+	},
+	{
+		title: 'LABEL_DEALS',
+		data: 'LABEL_DEALS',
+		icon: 'eco',
+		link: '/deals',
+	},
+	{
+		title: 'LABEL_BANNERS',
+		data: 'LABEL_BANNERS',
+		icon: 'line_weight',
+		link: '/banners',
+	},
+	{
+		title: 'LABEL_COUPONS',
+		data: 'LABEL_COUPONS',
+		icon: 'receipt',
+		link: '/coupons',
+	},
+	{
+		title: 'LABEL_ORDERS',
+		data: 'LABEL_ORDERS',
+		icon: 'shopping_cart',
+		link: '/orders',
+	},
+	{
+		title: 'LABEL_CUSTOMERS',
+		data: 'LABEL_CUSTOMERS',
+		icon: 'supervisor_account',
+		link: '/customers',
+	},
+	{
+		title: 'LABEL_DELIVERY',
+		data: 'LABEL_DELIVERY',
+		icon: 'supervisor_account',
+		link: '/delivery',
+	},
+	{
+		title: 'LABEL_OUT_OF_STOCKS',
+		data: 'LABEL_OUT_OF_STOCKS',
+		icon: 'dynamic_feed',
+		link: '/out-of-stocks',
+	},
+	{
+		title: 'LABEL_PAY_METHODS',
+		data: 'LABEL_PAY_METHODS',
+		icon: 'payment',
+		link: '/pay-methods',
+	},
+	{
+		title: 'LABEL_CURRENCY',
+		data: 'LABEL_CURRENCY',
+		icon: 'money',
+		link: '/currencies',
+	},
+	{
+		title: 'LABEL_DELIVERY_TAX',
+		data: 'LABEL_DELIVERY_TAX',
+		icon: 'delivery_dining',
+		link: '/delivery-tax',
+	},
+	{
+		title: 'LABEL_DELIVERY_COVERAGE',
+		data: 'LABEL_DELIVERY_COVERAGE',
+		icon: 'map',
+		link: '/delivery-tax/coverage',
+	},
+	{
+		title: 'LABEL_STORE_INFO',
+		data: 'LABEL_STORE_INFO',
+		icon: 'storefront',
+		link: '/store-info',
+	},
+	{
+		title: 'LABEL_DELIVERY_SLOTS',
+		data: 'LABEL_DELIVERY_SLOTS',
+		icon: 'access_time',
+		link: '/delivery-slots',
+	},
+	{
+		title: 'LABEL_PAGES',
+		data: 'LABEL_PAGES',
+		icon: 'request_page',
+		link: '/pages',
+	}
+];

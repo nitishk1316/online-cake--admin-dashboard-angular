@@ -1,0 +1,82 @@
+
+<vc-loader *ngIf="loading"></vc-loader>
+<mat-card class="mb-3" *ngFor="let w of deliverySlots">
+  <mat-card-header>
+    <mat-card-title class="d-flex">
+			<span>{{ w.date }}</span>
+			<mat-slide-toggle
+				class="ml-auto"
+				color="primary"
+				[(ngModel)]="w.isOpen"
+				name="isOpen"
+			>
+			</mat-slide-toggle>
+		</mat-card-title>
+	</mat-card-header>
+
+	<mat-card-content class="mt-3">
+		<vc-loader *ngIf="loading"></vc-loader>
+		<div class="row mb-2">
+			<div class="col-sm-2 font-weight-bold text-center">
+				<mat-label>
+					<span translate>LABEL_IS_OPEN</span>
+				</mat-label>
+			</div>
+			<div class="col-sm-3 font-weight-bold text-center">
+				<mat-label>
+					<span translate>LABEL_FROM</span>
+				</mat-label>
+			</div>
+			<div class="col-sm-3 font-weight-bold text-center">
+				<mat-label>
+					<span translate>LABEL_TO</span>
+				</mat-label>
+			</div>
+		</div>
+		<div class="row" *ngFor="let t of w.timings; let i = index;">
+			<div class="col-sm-2 pt-3 text-center">
+				<mat-slide-toggle
+					color="primary"
+					[disabled]="loading"
+					[(ngModel)]="t.isOpen"
+					name="isOpen"
+				>
+				</mat-slide-toggle>
+			</div>
+			<div class="col-sm-3 pt-2">
+				<mat-form-field appearance="fill" class="full-width">
+					<mat-select name="open" [(ngModel)]="t.open" required>
+						<mat-option [value]="l.key" *ngFor="let l of timeList">{{ l.value }}</mat-option>
+					</mat-select>
+				</mat-form-field>
+			</div>
+			<div class="col-sm-3 pt-2">
+				<mat-form-field appearance="fill" class="full-width">
+					<mat-select name="close" [(ngModel)]="t.close" required>
+						<mat-option [value]="l.key" *ngFor="let l of timeList">{{ l.value }}</mat-option>
+					</mat-select>
+				</mat-form-field>
+			</div>
+			<div class="col-sm-4 pt-3">
+				<button mat-mini-fab color="primary" class="mr-2" (click)="addTime(i, w.timings)">
+					<mat-icon>add</mat-icon>
+				</button>
+				<button mat-mini-fab color="warn" (click)="removeTime(i, w.timings)">
+					<mat-icon>delete</mat-icon>
+				</button>
+			</div>
+			<mat-divider></mat-divider>
+		</div>
+	</mat-card-content>
+
+	<mat-card-actions>
+		<button
+			mat-raised-button
+			color="primary"
+			[disabled]="loading"
+			(click)="update(w._id, w)"
+	>
+		<span translate>LABEL_SAVE</span>
+	</button>
+  </mat-card-actions>
+</mat-card>

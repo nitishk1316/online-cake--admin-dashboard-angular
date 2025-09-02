@@ -1,0 +1,101 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title class="d-flex">
+				<div class="">
+					<span *ngIf="edit" translate>LABEL_EDIT</span>
+					<span *ngIf="!edit" translate>LABEL_ADD</span>
+					{{ "LABEL_BANNER" | translate }}
+				</div>
+				<button class="ml-auto" mat-raised-button color="accent" routerLink="/banners">
+					<span translate>LABEL_BACK</span>
+				</button>
+			</mat-card-title>
+	</mat-card-header>
+
+	<mat-card-content class="mt-3">
+		<form  [formGroup]="bannerForm">
+			<vc-loader *ngIf="loading"></vc-loader>
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_TITLE</span>
+				</mat-label>
+				<input
+					matInput
+          formControlName="title"
+					name="title"
+					placeholder="{{ 'PLACEHOLDER_TITLE' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>PLACEHOLDER_BANNER_TYPE</span>
+				</mat-label>
+				<mat-select name="bannerType" formControlName="bannerType" required>
+					<mat-option [value]="c.value" *ngFor="let c of bannerTypes">{{ c.title }}</mat-option>
+				</mat-select>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width" *ngIf="bannerForm.value.bannerType == 'TYPE'">
+				<mat-label>
+					<span translate>PLACEHOLDER_TYPE</span>
+				</mat-label>
+				<mat-select name="type" formControlName="type" required>
+					<mat-option [value]="c._id" *ngFor="let c of typeList">{{ c.title }}</mat-option>
+				</mat-select>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width" *ngIf="bannerForm.value.bannerType == 'EXTERNAL'">
+				<mat-label>
+					<span translate>LABEL_URL</span>
+				</mat-label>
+				<input
+					matInput
+          formControlName="link"
+					name="link"
+					placeholder="{{ 'PLACEHOLDER_URL' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+
+			<mat-divider></mat-divider>
+
+			<div class="py-4">
+				<button
+					mat-stroked-button
+					(click)="openFile()"
+				>
+				<span translate>LABEL_IMAGE_UPLOAD</span>
+				</button>
+				<input
+					#file
+					hidden
+					type="file"
+					name="file"
+					accept="image/*"
+					(change)="uploadImage($event)"
+				/>
+			</div>
+
+			<mat-divider></mat-divider>
+
+			<div class="py-4" *ngIf="bannerForm.value.image">
+				<img [src]="bannerForm.value.image" width="150" height="150" />
+			</div>
+		</form>
+	</mat-card-content>
+
+	<mat-card-actions>
+		<button
+			mat-raised-button
+			color="primary"
+			[disabled]="loading || !bannerForm.valid || !image"
+			(click)="save()"
+	>
+		<span translate>LABEL_SAVE</span>
+	</button>
+  </mat-card-actions>
+</mat-card>

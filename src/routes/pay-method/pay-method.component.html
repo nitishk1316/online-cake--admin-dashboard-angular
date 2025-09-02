@@ -1,0 +1,18 @@
+<mat-card *ngFor="let p of payMethods" class="mb-3">
+  <mat-card-header>
+    <mat-card-title class="d-flex">
+			<div class="">
+				<span translate>LABEL_{{ p.method }}</span>
+				<span *ngIf="p.methodTitle">({{ p.methodTitle }})</span>
+			</div>
+			<mat-slide-toggle
+				[disabled]="loading"
+				class="ml-auto"
+				color="primary"
+				(change)="updateStatus(p.method, $event)"
+				[checked]="p.active"
+			>
+			</mat-slide-toggle>
+		</mat-card-title>
+	</mat-card-header>
+</mat-card>

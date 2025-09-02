@@ -1,0 +1,255 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>
+			<span translate>LABEL_MY_PROFILE</span>
+		</mat-card-title>
+	</mat-card-header>
+
+	<mat-card-content class="mt-3">
+		<form [formGroup]="profileObjForm">
+			<vc-loader *ngIf="loading"></vc-loader>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_FIRST_NAME</span>
+				</mat-label>
+				<input
+					matInput
+          formControlName="firstName"
+					name="firstName"
+					placeholder="{{ 'PLACEHOLDER_FIRST_NAME' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_LAST_NAME</span>
+				</mat-label>
+				<input
+					matInput
+          formControlName="lastName"
+					name="lastName"
+					placeholder="{{ 'PLACEHOLDER_LAST_NAME' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+		</form>
+	</mat-card-content>
+
+	<mat-card-actions>
+		<button
+			mat-raised-button
+			color="primary"
+			[disabled]="loading || !profileObjForm.valid"
+			(click)="updateProfile()"
+		>
+		<span translate>LABEL_UPDATE</span>
+	</button>
+  </mat-card-actions>
+</mat-card>
+
+<mat-card class="mt-3">
+  <mat-card-header>
+    <mat-card-title>
+			<span translate>LABEL_EMAIL</span>
+		</mat-card-title>
+		<mat-card-subtitle *ngIf="emailSentMsg">{{ emailSentMsg }}</mat-card-subtitle>
+	</mat-card-header>
+
+	<mat-card-content class="mt-3">
+		<form [formGroup]="emailObjForm">
+			<vc-loader *ngIf="loading"></vc-loader>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_EMAIL</span>
+				</mat-label>
+				<input
+					matInput
+          formControlName="email"
+					name="email"
+					placeholder="{{ 'PLACEHOLDER_EMAIL' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width" *ngIf="emailSentMsg">
+				<mat-label>
+					<span translate>LABEL_OTP</span>
+				</mat-label>
+				<input
+					matInput
+          formControlName="otp"
+					name="otp"
+					placeholder="{{ 'PLACEHOLDER_OTP' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+		</form>
+	</mat-card-content>
+
+	<mat-card-actions>
+		<button
+			*ngIf="!emailSentMsg"
+			mat-raised-button
+			color="primary"
+			[disabled]="loading || !emailObjForm.valid"
+			(click)="changeEmail()"
+		>
+		<span translate>LABEL_CHANGE</span>
+	</button>
+
+	<button
+			*ngIf="emailSentMsg"
+			mat-raised-button
+			color="primary"
+			[disabled]="loading || !emailObjForm.valid"
+			(click)="updateEmail()"
+		>
+		<span translate>LABEL_UPDATE</span>
+	</button>
+  </mat-card-actions>
+</mat-card>
+
+<mat-card class="mt-3">
+  <mat-card-header>
+    <mat-card-title>
+			<span translate>LABEL_MOBILE</span>
+		</mat-card-title>
+		<mat-card-subtitle *ngIf="mobileSentMsg">{{ mobileSentMsg }}</mat-card-subtitle>
+	</mat-card-header>
+
+	<mat-card-content class="mt-3">
+		<form [formGroup]="mobileObjForm">
+			<vc-loader *ngIf="loading"></vc-loader>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_MOBILE</span>
+				</mat-label>
+				<input
+					matInput
+          formControlName="mobileNumber"
+					name="mobileNumber"
+					placeholder="{{ 'LABEL_MOBILE' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width" *ngIf="mobileSentMsg">
+				<mat-label>
+					<span translate>LABEL_OTP</span>
+				</mat-label>
+				<input
+					matInput
+          formControlName="otp"
+					name="otp"
+					placeholder="{{ 'PLACEHOLDER_OTP' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+		</form>
+	</mat-card-content>
+
+	<mat-card-actions>
+		<button
+			*ngIf="!mobileSentMsg"
+			mat-raised-button
+			color="primary"
+			[disabled]="loading || !mobileObjForm.valid"
+			(click)="changeMobile()"
+		>
+		<span translate>LABEL_CHANGE</span>
+	</button>
+
+	<button
+			*ngIf="mobileSentMsg"
+			mat-raised-button
+			color="primary"
+			[disabled]="loading || !mobileObjForm.valid"
+			(click)="updateMobile()"
+		>
+		<span translate>LABEL_UPDATE</span>
+	</button>
+  </mat-card-actions>
+</mat-card>
+
+<mat-card class="mt-3">
+  <mat-card-header>
+    <mat-card-title>
+			<span translate>LABEL_CHANGE_PASSWORD</span>
+		</mat-card-title>
+	</mat-card-header>
+
+	<mat-card-content class="mt-3">
+		<form [formGroup]="passwordObjForm">
+			<vc-loader *ngIf="loading"></vc-loader>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_CURRENT_PASSWORD</span>
+				</mat-label>
+				<input
+					matInput
+					type="password"
+          formControlName="currentPassword"
+					name="currentPassword"
+					placeholder="{{ 'PLACEHOLDER_PASSWORD' | translate }}"
+					[disabled]="loading"
+					minlength="8"
+					required
+				/>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_NEW_PASSWORD</span>
+				</mat-label>
+				<input
+					matInput
+					type="password"
+          formControlName="newPassword"
+					name="newPassword"
+					placeholder="{{ 'PLACEHOLDER_PASSWORD' | translate }}"
+					[disabled]="loading"
+					minlength="8"
+					required
+				/>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_CONFIRM_PASSWORD</span>
+				</mat-label>
+				<input
+					matInput
+					type="password"
+          formControlName="confirmPassword"
+					name="confirmPassword"
+					placeholder="{{ 'PLACEHOLDER_PASSWORD' | translate }}"
+					[disabled]="loading"
+					minlength="8"
+					required
+				/>
+			</mat-form-field>
+		</form>
+	</mat-card-content>
+
+	<mat-card-actions>
+		<button
+			mat-raised-button
+			color="primary"
+			[disabled]="loading || !passwordObjForm.valid || !isPasswordSame"
+			(click)="updatePassword()"
+		>
+		<span translate>LABEL_UPDATE</span>
+	</button>
+  </mat-card-actions>
+</mat-card>

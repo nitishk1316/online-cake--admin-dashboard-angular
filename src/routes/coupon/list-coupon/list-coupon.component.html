@@ -1,0 +1,138 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title class="d-flex">
+			<div translate>LABEL_COUPONS</div>
+			<button class="ml-auto" mat-raised-button color="primary" routerLink="/coupons/add">
+				<span translate>LABEL_ADD</span>
+			</button>
+		</mat-card-title>
+		<mat-card-subtitle>
+			<div class="row">
+				<div class="col-sm-4">
+					<mat-form-field class="full-width">
+						<input matInput type="text" (keyup)="onFilter()" placeholder="{{ 'PLACEHOLDER_SEARCH' | translate }}" [(ngModel)]="filterObj.title">
+						<button mat-button *ngIf="filterObj.title" matSuffix mat-icon-button aria-label="Clear" (click)="filterObj.title=''; onFilter()">
+							<mat-icon>close</mat-icon>
+						</button>
+					</mat-form-field>
+				</div>
+				<div class="col-sm-4">
+					<mat-form-field>
+						<mat-label>
+							<span translate>PLACEHOLDER_COUPON_TYPE</span>
+						</mat-label>
+						<mat-select [(value)]="filterObj.couponType" (selectionChange)="onFilter()">
+							<mat-option [value]="c.value" *ngFor="let c of couponTypes">{{ c.title }}</mat-option>
+						</mat-select>
+					</mat-form-field>
+				</div>
+				<div class="col-sm-4">
+					<mat-form-field>
+						<mat-label>
+							<span translate>PLACEHOLDER_TYPE</span>
+						</mat-label>
+						<mat-select [(value)]="filterObj.type" (selectionChange)="onFilter()">
+							<mat-option></mat-option>
+							<mat-option [value]="c._id" *ngFor="let c of typeList">{{ c.title }}</mat-option>
+						</mat-select>
+					</mat-form-field>
+				</div>
+			</div>
+		</mat-card-subtitle>
+	</mat-card-header>
+
+	<mat-card-content>
+		<div class="table-container">
+			<vc-loader *ngIf="dataSource.loading$ | async"></vc-loader>
+			<mat-table
+				class="full-width"
+				[dataSource]="dataSource"
+				matSort
+				matSortActive="_id"
+				matSortDirection="desc"
+				class="mat-elevation-z4"
+			>
+				<ng-container matColumnDef="code">
+					<mat-header-cell *matHeaderCellDef>
+						<span translate>LABEL_CODE</span>
+					</mat-header-cell>
+					<mat-cell *matCellDef="let element">{{ element.code }}</mat-cell>
+				</ng-container>
+
+				<ng-container matColumnDef="couponType">
+					<mat-header-cell *matHeaderCellDef>
+						<span translate>LABEL_COUPON_TYPE</span>
+					</mat-header-cell>
+					<mat-cell *matCellDef="let element">
+						<span translate>LABEL_{{ element.couponType }}</span>
+					</mat-cell>
+				</ng-container>
+
+				<ng-container matColumnDef="discount">
+					<mat-header-cell *matHeaderCellDef>
+						<span translate>LABEL_DISCOUNT</span>
+					</mat-header-cell>
+					<mat-cell *matCellDef="let element">
+						<span>{{ getCouponTypeValue(element) }}</span>
+					</mat-cell>
+				</ng-container>
+
+				<ng-container matColumnDef="startDate">
+					<mat-header-cell *matHeaderCellDef>
+						<span translate>LABEL_START_DATE</span>
+					</mat-header-cell>
+					<mat-cell *matCellDef="let element">
+						{{ element.startDate | date:'dd-MMM-yyyy' }}
+					</mat-cell>
+				</ng-container>
+
+				<ng-container matColumnDef="endDate">
+					<mat-header-cell *matHeaderCellDef>
+						<span translate>LABEL_END_DATE</span>
+					</mat-header-cell>
+					<mat-cell *matCellDef="let element">
+						{{ element.endDate | date:'dd-MMM-yyyy' }}
+					</mat-cell>
+				</ng-container>
+
+				<ng-container matColumnDef="type">
+					<mat-header-cell *matHeaderCellDef>
+						<span translate>LABEL_TYPE</span>
+					</mat-header-cell>
+					<mat-cell *matCellDef="let element">
+						{{ typeObject[element.type] }}
+					</mat-cell>
+				</ng-container>
+
+				<ng-container matColumnDef="active">
+					<mat-header-cell *matHeaderCellDef mat-sort-header>
+						<span translate>LABEL_ENABLED</span>
+					</mat-header-cell>
+					<mat-cell *matCellDef="let element">
+						<mat-slide-toggle color="primary" (change)="updateStatus(element._id, $event)" [checked]="element.active"></mat-slide-toggle>
+						</mat-cell>
+				</ng-container>
+
+				<ng-container matColumnDef="actions">
+					<mat-header-cell *matHeaderCellDef>
+						<span translate>LABEL_ACTIONS</span>
+					</mat-header-cell>
+					<mat-cell *matCellDef="let element">
+						<button mat-mini-fab color="primary" class="mr-2" [routerLink]="['/coupons','edit', element._id]">
+							<mat-icon>edit</mat-icon>
+						</button>
+						<button mat-mini-fab color="warn" (click)="onDelete(element)">
+							<mat-icon>delete</mat-icon>
+						</button>
+					</mat-cell>
+				</ng-container>
+
+				<mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+				<mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+			</mat-table>
+			<mat-paginator [length]="dataSource.total$ | async" [pageSize]="20"></mat-paginator>
+		</div>
+  </mat-card-content>
+</mat-card>
+
+

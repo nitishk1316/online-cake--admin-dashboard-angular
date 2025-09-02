@@ -1,0 +1,12 @@
+mat-toolbar {
+	z-index: 1000;
+	position: fixed;
+}
+mat-select {
+	width: 120px;
+	border: 1px solid #eee;
+	padding: 5px 10px;
+	background-color: #f7f9fc;
+	color: #222b45;
+	border-radius: 5px;
+}

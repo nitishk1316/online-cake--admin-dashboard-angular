@@ -1,0 +1,95 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>
+			<span translate>LABEL_DELIEVRY_INFO</span> / <span translate>LABEL_TAX</span>
+		</mat-card-title>
+	</mat-card-header>
+
+	<mat-card-content class="mt-3">
+		<form [formGroup]="deliveryTaxForm">
+			<vc-loader *ngIf="loading"></vc-loader>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_MINIMUM_AMOUNT_FREE_DELIVERY</span>
+				</mat-label>
+				<input
+					matInput
+					type="number"
+					min="0"
+          formControlName="minimumForFree"
+					name="minimumForFree"
+					placeholder="{{ 'LABEL_MINIMUM_AMOUNT_FREE_DELIVERY' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_DELIVERY_CHARGE</span>
+				</mat-label>
+				<input
+					matInput
+					type="number"
+					min="0"
+          formControlName="deliveryCharges"
+					name="deliveryCharges"
+					placeholder="{{ 'LABEL_DELIVERY_CHARGE' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width">
+				<mat-label>
+					<span translate>LABEL_TAX_TYPE</span>
+				</mat-label>
+				<mat-select name="taxType" formControlName="taxType" required>
+					<mat-option [value]="c.value" *ngFor="let c of taxTypes">{{ c.title }}</mat-option>
+				</mat-select>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width" formGroupName="tax">
+				<mat-label>
+					<span translate>LABEL_TAX_TITLE</span>
+				</mat-label>
+				<input
+					matInput
+          formControlName="title"
+					name="taxTitle"
+					placeholder="{{ 'LABEL_TAX_TITLE' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+
+			<mat-form-field appearance="outline" class="full-width" formGroupName="tax">
+				<mat-label>
+					<span translate>LABEL_TAX_PERCENTAGE</span>
+				</mat-label>
+				<input
+					matInput
+					type="number"
+					min="0"
+          formControlName="percent"
+					name="taxPercent"
+					placeholder="{{ 'LABEL_MOBILE' | translate }}"
+					[disabled]="loading"
+					required
+				/>
+			</mat-form-field>
+	</form>
+	</mat-card-content>
+
+	<mat-card-actions>
+		<button
+			mat-raised-button
+			color="primary"
+			[disabled]="loading || !deliveryTaxForm.valid"
+			(click)="update()"
+		>
+		<span translate>LABEL_SAVE</span>
+	</button>
+  </mat-card-actions>
+</mat-card>

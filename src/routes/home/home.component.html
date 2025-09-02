@@ -1,0 +1,118 @@
+<div class="row">
+	<div class="col-sm-3">
+		<mat-card>
+			<mat-card-header>
+				<mat-card-title translate>LABEL_ORDERS</mat-card-title>
+				<mat-card-subtitle>{{ reportTotal.order }}</mat-card-subtitle>
+			</mat-card-header>
+		</mat-card>
+	</div>
+	<div class="col-sm-3">
+		<mat-card>
+			<mat-card-header>
+				<mat-card-title translate>LABEL_TOTAL</mat-card-title>
+				<mat-card-subtitle>{{ reportTotal.amount | currency:reportTotal.currency }}</mat-card-subtitle>
+			</mat-card-header>
+		</mat-card>
+	</div>
+	<div class="col-sm-3">
+		<mat-card>
+			<mat-card-header>
+				<mat-card-title translate>LABEL_PRODUCTS</mat-card-title>
+				<mat-card-subtitle>{{ reportTotal.product }}</mat-card-subtitle>
+			</mat-card-header>
+		</mat-card>
+	</div>
+	<div class="col-sm-3">
+		<mat-card>
+			<mat-card-header>
+				<mat-card-title translate>LABEL_TYPES</mat-card-title>
+				<mat-card-subtitle>{{ reportTotal.type }}</mat-card-subtitle>
+			</mat-card-header>
+		</mat-card>
+	</div>
+</div>
+
+<div class="row mt-3">
+	<div class="col-md-4">
+		<mat-card>
+			<mat-card-title class="text-center" translate>INFO_LAST_7_DAYS_SALES</mat-card-title>
+			<mat-card-content>
+				<mat-table [dataSource]="last7DaysColumnsData" class="full-width">
+					<ng-container matColumnDef="date">
+						<mat-header-cell *matHeaderCellDef>
+							<span translate>LABEL_DATE</span>
+						</mat-header-cell>
+						<mat-cell *matCellDef="let element">{{ element.date }}</mat-cell>
+					</ng-container>
+
+					<ng-container matColumnDef="total">
+						<mat-header-cell *matHeaderCellDef>
+							<span translate>LABEL_TOTAL</span>
+						</mat-header-cell>
+						<mat-cell *matCellDef="let element">{{ element.total | currency:reportTotal.currency }} </mat-cell>
+					</ng-container>
+
+					<mat-header-row *matHeaderRowDef="last7DaysColumns"></mat-header-row>
+					<mat-row *matRowDef="let row; columns: last7DaysColumns;"></mat-row>
+				</mat-table>
+			</mat-card-content>
+		</mat-card>
+	</div>
+
+	<div class="col-md-8 table-container">
+		<mat-card>
+			<mat-card-title class="text-center" translate>INFO_LAST_7_ORDERS</mat-card-title>
+			<mat-card-content>
+				<mat-table [dataSource]="last7OrdersColumnsData" class="full-width">
+					<ng-container matColumnDef="_id">
+						<mat-header-cell *matHeaderCellDef>
+							<span translate>LABEL_ID</span>
+						</mat-header-cell>
+						<mat-cell *matCellDef="let element">
+							<a [routerLink]="['/orders', 'view', element._id]">
+								{{ element._id }}
+							</a>
+						</mat-cell>
+					</ng-container>
+
+					<ng-container matColumnDef="grandTotal">
+						<mat-header-cell *matHeaderCellDef>
+							<span translate>LABEL_TOTAL</span>
+						</mat-header-cell>
+						<mat-cell *matCellDef="let element">{{ element.grandTotal | currency:element.currency.code }} </mat-cell>
+					</ng-container>
+
+					<ng-container matColumnDef="method">
+						<mat-header-cell *matHeaderCellDef>
+							<span translate>LABEL_PAY_METHOD</span>
+						</mat-header-cell>
+						<mat-cell *matCellDef="let element">
+							<button mat-flat-button [color]="element.method == 'COD' ? 'primary' : 'accent'">
+								<span translate>LABEL_{{ element.method }}</span>
+							</button>
+						</mat-cell>
+					</ng-container>
+
+					<ng-container matColumnDef="count">
+						<mat-header-cell *matHeaderCellDef>
+							<span translate>LABEL_ITEMS</span>
+						</mat-header-cell>
+						<mat-cell *matCellDef="let element">{{ element.count }} </mat-cell>
+					</ng-container>
+
+					<ng-container matColumnDef="createdAt">
+						<mat-header-cell *matHeaderCellDef>
+							<span translate>LABEL_ORDER_DATE</span>
+						</mat-header-cell>
+						<mat-cell *matCellDef="let element">{{ element.createdAt }} </mat-cell>
+					</ng-container>
+
+
+					<mat-header-row *matHeaderRowDef="last7OrdersColumns"></mat-header-row>
+					<mat-row *matRowDef="let row; columns: last7OrdersColumns;"></mat-row>
+				</mat-table>
+			</mat-card-content>
+		</mat-card>
+	</div>
+</div>

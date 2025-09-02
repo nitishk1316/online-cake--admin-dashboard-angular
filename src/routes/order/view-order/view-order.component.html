@@ -1,0 +1,332 @@
+
+<div class="row">
+	<div class="col-sm-4">
+		<mat-card>
+			<mat-card-header *ngIf="order">
+				<mat-card-title>
+					<span translate>LABEL_ORDER</span> #{{ order._id }}
+				</mat-card-title>
+			</mat-card-header>
+			<vc-loader *ngIf="loading"></vc-loader>
+			<mat-card-content class="mt-3" *ngIf="order">
+				<div class="row-group">
+					<mat-label translate>LABEL_ORDER_ID</mat-label>
+					<p>{{ order._id }}</p>
+				</div>
+				<div class="row-group">
+					<mat-label translate>LABEL_ORDER_DATE</mat-label>
+					<p>{{ order.createdAt | date:'dd-MMM-yyyy hh:mm a' }}</p>
+				</div>
+				<div class="row-group">
+					<mat-label translate>LABEL_DELIVERY_DATE_TIME</mat-label>
+					<p>{{ order.deliveryDate }} {{ order.deliveryTime }}</p>
+				</div>
+				<div class="row-group">
+					<mat-label translate>LABEL_ITEMS</mat-label>
+					<p>{{ order.count }}</p>
+				</div>
+				<div class="row-group">
+					<mat-label translate>LABEL_ORDER_TOTAL</mat-label>
+					<p>{{ order.grandTotal | currency:order.currency.code }}</p>
+				</div>
+
+				<div class="row-group" *ngIf="order.isAssigned">
+					<mat-label translate>LABEL_ASSIGNED_DELIVERY</mat-label>
+					<p>
+						<button mat-stroked-button>{{ order.deliveryAssign.name }}</button>
+					</p>
+				</div>
+
+				<div class="row-group" *ngIf="order.isAssigned">
+					<mat-label translate>LABEL_ACCEPTED_DELIVERY</mat-label>
+					<p>
+						<button mat-flat-button [color]="order.deliveryAccepted ? 'primary' : 'warn'">
+							<span translate>LABEL_{{ order.deliveryAccepted ? 'YES' : 'NO' }}</span>
+						</button>
+					</p>
+				</div>
+
+				<div class="row-group">
+					<div *ngIf="(order.status == 'DELIVERED' || order.status == 'CANCELLED'); else second">
+						<mat-label translate>LABEL_STATUS</mat-label>
+						<p>
+							<button mat-flat-button color="warn">
+								<span translate>LABEL_{{ order.status }}</span>
+							</button>
+						</p>
+					</div>
+					<ng-template #second>
+						<mat-form-field appearance="outline" class="full-width">
+							<mat-label translate>LABEL_ORDER_STATUS</mat-label>
+							<mat-select [(ngModel)]="selectedStatus">
+								<mat-option [value]="c.value" *ngFor="let c of statusList" translate>{{ c.title }}</mat-option>
+							</mat-select>
+						</mat-form-field>
+						<p>
+							<button mat-raised-button color="primary" (click)="updateStatus()">
+								<span translate>LABEL_UPDATE</span>
+							</button>
+						</p>
+					</ng-template>
+
+					<div class="row-group" *ngIf="order.status == 'CONFIRMED' && !order.deliveryAccepted">
+						<mat-form-field appearance="outline" class="full-width">
+							<mat-label translate>PLACEHOLDER_SELECT_DELIVERY</mat-label>
+							<mat-select [(ngModel)]="orderAssign" (selectionChange)="assignOrder($event)">
+								<mat-option [value]="c._id" *ngFor="let c of deliveryList" translate>{{ c.firstName }} {{ c.lastName }}</mat-option>
+							</mat-select>
+						</mat-form-field>
+					</div>
+				</div>
+			</mat-card-content>
+		</mat-card>
+	</div>
+	<div class="col-sm-4">
+		<mat-card>
+			<mat-card-header>
+				<mat-card-title>
+					<span translate>LABEL_PAYMENT</span>
+				</mat-card-title>
+			</mat-card-header>
+			<vc-loader *ngIf="loading"></vc-loader>
+			<mat-card-content class="mt-3" *ngIf="order">
+				<div class="row-group" *ngIf="order.method">
+					<mat-label translate>LABEL_PAYMENT_METHOD</mat-label>
+					<p translate>LABEL_{{ order.method }}</p>
+				</div>
+				<div class="row-group">
+					<mat-label translate>LABEL_PAYMENT_STATUS</mat-label>
+					<p translate>LABEL_{{ order.paymentStatus }}</p>
+				</div>
+
+				<div *ngIf="order.method == 'CARD'">
+					<div class="row-group">
+						<mat-label translate>LABEL_PAYMENT_FROM</mat-label>
+						<p translate>{{ order.isWeb ? 'LABEL_WEBSITE' : 'LABEL_MOBILE' }}</p>
+					</div>
+					<div class="row-group">
+						<mat-label translate>LABEL_PAYMENT_ID</mat-label>
+						<p class="word-break">{{ order.paymentId }}</p>
+					</div>
+
+					<div class="row-group" *ngIf="order.paymentStatus == 'PENDING'">
+						<button mat-raised-button color="primary" (click)="verifyPayment()">
+							<span translate>LABEL_REFRESH_PAYMENT</span>
+						</button>
+					</div>
+
+					<div class="row-group" *ngIf="order.paymentStatus == 'FAILED'">
+						<button mat-raised-button color="primary" (click)="convertToCOD()">
+							<span translate>LABEL_CONVERT_TO_COD</span>
+						</button>
+					</div>
+				</div>
+			</mat-card-content>
+		</mat-card>
+	</div>
+
+	<div class="col-sm-4">
+		<mat-card>
+			<mat-card-header>
+				<mat-card-title>
+					<span translate>LABEL_CUSTOMER</span>
+				</mat-card-title>
+			</mat-card-header>
+
+			<vc-loader *ngIf="loading"></vc-loader>
+			<mat-card-content class="mt-3" *ngIf="order">
+				<div class="row-group">
+					<mat-label translate>LABEL_NAME</mat-label>
+					<p>{{ order.user.firstName }} {{ order.user.lastName }}</p>
+				</div>
+				<div class="row-group">
+					<mat-label translate>LABEL_EMAIL</mat-label>
+					<p>{{ order.user.email }}</p>
+				</div>
+				<div class="row-group">
+					<mat-label translate>LABEL_MOBILE</mat-label>
+					<p>{{ order.user.mobileNumber }}</p>
+				</div>
+			</mat-card-content>
+		</mat-card>
+
+		<mat-card>
+			<mat-card-header>
+				<mat-card-title>
+					<span translate>LABEL_DELIVERY_ADDRESS</span>
+				</mat-card-title>
+			</mat-card-header>
+			<vc-loader *ngIf="loading"></vc-loader>
+			<mat-card-content class="mt-3" *ngIf="order">
+				<div class="row-group">
+					<mat-label translate>LABEL_NAME</mat-label>
+					<p>{{ order.deliveryAddress.name }}</p>
+				</div>
+				<div class="row-group">
+					<mat-label translate>LABEL_FLAT</mat-label>
+					<p>{{ order.deliveryAddress.flat }}</p>
+				</div>
+				<div class="row-group">
+					<mat-label translate>LABEL_STREET</mat-label>
+					<p>{{ order.deliveryAddress.street }}</p>
+				</div>
+				<div class="row-group">
+					<mat-label translate>LABEL_AREA</mat-label>
+					<p>{{ order.deliveryAddress.address }}</p>
+				</div>
+				<div class="row-group" *ngIf="order.deliveryAddress.addressType">
+					<mat-label translate>LABEL_TYPE</mat-label>
+					<p translate>LABEL_{{ order.deliveryAddress.addressType }}</p>
+				</div>
+				<div class="row-group">
+					<mat-label translate>LABEL_MOBILE</mat-label>
+					<p>{{ order.deliveryAddress.mobileNumber }}</p>
+				</div>
+			</mat-card-content>
+		</mat-card>
+	</div>
+</div>
+
+<div class="table-container mt-3">
+	<vc-loader *ngIf="loading"></vc-loader>
+	<mat-table
+		*ngIf="order"
+		class="full-width"
+		[dataSource]="order.products"
+		class="mat-elevation-z4"
+	>
+		<ng-container matColumnDef="title">
+			<mat-header-cell *matHeaderCellDef>
+				<span translate>LABEL_PRODUCT</span>
+			</mat-header-cell>
+			<mat-cell *matCellDef="let element">{{ element.title }}</mat-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="message">
+			<mat-header-cell *matHeaderCellDef>
+				<span translate>LABEL_MESSAGE</span>
+			</mat-header-cell>
+			<mat-cell *matCellDef="let element">{{ element.message }}</mat-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="eggless">
+			<mat-header-cell *matHeaderCellDef>
+				<span translate>LABEL_EGGLESS</span>
+			</mat-header-cell>
+			<mat-cell *matCellDef="let element">
+				<span translate>
+					{{ element.eggless ? 'LABEL_YES' : 'LABEL_NO' }}
+				</span>
+			</mat-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="capacity">
+			<mat-header-cell *matHeaderCellDef>
+				<span translate>LABEL_CAPACITY</span>
+			</mat-header-cell>
+			<mat-cell *matCellDef="let element">{{ element.capacity }}</mat-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="quantity">
+			<mat-header-cell *matHeaderCellDef>
+				<span translate>LABEL_QUANTITY</span>
+			</mat-header-cell>
+			<mat-cell *matCellDef="let element">{{ element.quantity }}</mat-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="sellingPrice">
+			<mat-header-cell *matHeaderCellDef>
+				<span translate>LABEL_PRICE</span>
+			</mat-header-cell>
+			<mat-cell *matCellDef="let element"> {{ element.sellingPrice | currency:order.currency.code }}</mat-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="total">
+			<mat-header-cell *matHeaderCellDef>
+				<span translate>LABEL_TOTAL</span>
+			</mat-header-cell>
+			<mat-cell *matCellDef="let element"> {{ element.total | currency:order.currency.code }}</mat-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="emptyFooter">
+			<mat-footer-cell *matFooterCellDef></mat-footer-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="subTotalTitle">
+			<mat-footer-cell *matFooterCellDef>
+				<span translate>LABEL_SUB_TOTAL</span>
+			</mat-footer-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="subTotal">
+			<mat-footer-cell *matFooterCellDef>{{ order.subTotal | currency:order.currency.code }}</mat-footer-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="deliveryChargeTitle">
+			<mat-footer-cell *matFooterCellDef>
+				<span translate>LABEL_DELIVERY_CHARGE</span>
+			</mat-footer-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="deliveryCharge">
+			<mat-footer-cell *matFooterCellDef>{{ order.deliveryCharges | currency:order.currency.code }}</mat-footer-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="couponTitle">
+			<mat-footer-cell *matFooterCellDef>
+				<span translate>LABEL_COUPON</span> <span> ({{ order.coupon.code }})</span>
+			</mat-footer-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="coupon">
+			<mat-footer-cell *matFooterCellDef>-{{ order.coupon.discount | currency:order.currency.code }}</mat-footer-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="taxTitle">
+			<mat-footer-cell *matFooterCellDef>
+				<span>{{ order.tax.title }} ( {{ order.tax.percent }}%)</span>
+			</mat-footer-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="tax">
+			<mat-footer-cell *matFooterCellDef>{{ order.taxPrice | currency:order.currency.code }}</mat-footer-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="walletTitle">
+			<mat-footer-cell *matFooterCellDef>
+				<span translate>LABEL_WALLET</span>
+			</mat-footer-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="walletAmount">
+			<mat-footer-cell *matFooterCellDef>-{{ order.walletAmount | currency:order.currency.code }}</mat-footer-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="allTotalTitle">
+			<mat-footer-cell *matFooterCellDef>
+				<span translate>LABEL_TOTAL</span>
+			</mat-footer-cell>
+		</ng-container>
+
+		<ng-container matColumnDef="allTotal">
+			<mat-footer-cell *matFooterCellDef>{{ order.payTotal | currency:order.currency.code }}</mat-footer-cell>
+		</ng-container>
+
+		<mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+		<mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+		<mat-footer-row *matFooterRowDef="displayedSubTotalColumns"></mat-footer-row>
+		<mat-footer-row *matFooterRowDef="displayedDeliveryColumns"></mat-footer-row>
+
+		<div *ngIf="order.coupon.discount > 0">
+			<mat-footer-row *matFooterRowDef="displayedCouponColumns" ></mat-footer-row>
+		</div>
+		<div *ngIf="order.taxPrice > 0">
+			<mat-footer-row *matFooterRowDef="displayedTaxColumns"></mat-footer-row>
+		</div>
+		<div *ngIf="order.walletAmount > 0">
+			<mat-footer-row *matFooterRowDef="displayedWalletColumns"></mat-footer-row>
+		</div>
+
+		<mat-footer-row *matFooterRowDef="displayedTotalColumns" ></mat-footer-row>
+	</mat-table>
+</div>
